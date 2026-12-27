@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>How the Terciman reader works</title>
+<meta name="claude:search" content="An explainer about reading the old Crimean Tatar newspaper Terciman by computer: a film in seven steps, an interactive line reader, test score charts and the code in plain words. Navy and gold, with a night town.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>@@CSS@@
+#c{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 18px 50px #04102699;cursor:pointer;background:#071630}
+#film{margin-top:30px}#seek{flex:1 1 200px;height:46px;accent-color:var(--gold)}
+#cap{min-height:3.1em;font-size:22px;margin:16px 0 8px}
+.years{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:22px;margin-top:20px}.years div{border-top:5px solid var(--gold);padding-top:10px}.years b{font-size:36px;line-height:1.1;display:block;color:var(--gold)}
+.big{font-size:clamp(46px,8vw,84px);font-weight:800;line-height:1}
+.rows{display:grid;gap:14px;margin:16px 0}.rows>div{display:grid;grid-template-columns:minmax(130px,230px) minmax(0,1fr) 74px;gap:12px;align-items:center;font-size:20px}
+.track{height:34px;background:#0f214214;border-radius:3px}.track i{display:block;height:34px;background:#3f7fb8;border-radius:3px;transition:width .6s}.best{font-weight:800}.best .track i{background:#b36b00}
+svg{display:block;width:100%;height:320px;overflow:visible}svg text{font:17px Ale,Georgia,serif;fill:var(--ink)}#tip{min-height:1.6em;margin:6px 0 0}
+.line{font:clamp(30px,5vw,52px)/1.7 Ami,serif;margin:6px 0}.line span{padding:0 4px;border-radius:4px}.line .x{background:#c2331f;color:#fff}
+details{border-top:2px solid #0f214244;padding:12px 0}summary{cursor:pointer;font-weight:800;font-size:22px;min-height:36px}pre{overflow-x:auto;font:15px/1.6 ui-monospace,Menlo,Consolas,monospace;background:var(--ink);color:#fbf1d6;padding:14px;border-radius:4px;margin:8px 0}
+@media(max-width:560px){.rows>div{grid-template-columns:minmax(0,1fr) 74px}.rows .track{grid-column:1/-1;grid-row:2}#film{margin-top:20px}}
+</style></head><body>
+<header class="hero"><canvas id="sky" aria-hidden="true"></canvas><div><h1>How a computer learned to read Terciman</h1><p>An old newspaper, its Arabic letters, and a small model that turns them into text.</p></div></header>
+<main>
+<section id="film"><canvas id="c" width="1920" height="1080" role="img" aria-label="Animated film in seven steps. The words under it say what each step shows."></canvas>
+<p id="cap"></p><div class="bar"><button id="play" class="main">Play the film</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in the film"></div><div class="bar" id="steps"></div></section>
+
+<h2>Whose newspaper is this?</h2>
+<p><i>Terciman</i> means “interpreter”. It was the newspaper of the Crimean Tatars, a mostly Muslim, Turkic-speaking people from Crimea, on the Black Sea. Its motto was “Unity in language, thought and work”.</p>
+<div class="years"><div><b>1783</b>Russia takes Crimea. Many Tatars leave in the years after.</div><div><b>1883</b>Ismail Gasprinsky starts <i>Terciman</i> in Bakhchysarai.</div><div><b>1918</b>The newspaper closes after 35 years.</div><div><b>1944</b>The Soviet state deports the whole Crimean Tatar people. Many return from the late 1980s.</div></div>
+
+<h2>The same line, read by three models</h2>
+<p>It says roughly “the Anatolia question, the Iran question, for Germany”. Pick a model. Words it got wrong turn red.</p>
+<div class="sheet"><div class="bar" id="m3"></div><p class="line" id="ln" dir="rtl" lang="crh-Arab"></p><p class="note" id="ln2" aria-live="polite"></p></div>
+
+<h2>93 of 100 words, on pages it had never seen</h2>
+<p>All three read the same 86 lines from May 1, 1913. No page of that issue was used for training. Inside the web page, the Terciman model gets 92 of 100.</p>
+<div class="two"><div class="sheet"><div class="bar" id="k"><button data-v="w" aria-pressed="true">Words wrong</button><button data-v="l" aria-pressed="false">Letters wrong</button></div><div class="rows" id="rows"></div><p class="note">Shorter bars are better.</p></div>
+<div class="sheet"><h3>It drops on older type</h3><p class="big">29 of 41</p><p>words right on one notice from January 1913, before the paper changed its printing type. It needs older pages to learn from.</p></div></div>
+
+<h2>How it learned</h2>
+<p>It saw 3,374 practice pictures twice, made from 323 real lines. Move across the chart to read a point.</p>
+<div class="sheet"><svg id="curve" role="img" aria-label="Practice error during training. It falls from 9 percent to about 1.4 percent."></svg><p id="tip">Letters wrong in practice fell from 9.0% to 1.4%.</p><p class="note">These are practice scores, so they flatter the model. Quote the test scores above.</p></div>
+
+<h2>The code, in five files</h2><div class="sheet" id="code"></div>
+
+<h2>If someone asks you</h2>
+<div class="two"><div class="sheet"><h3>Is there a chatbot inside?</h3><p>No. The model is 1 MB, built on the free Tesseract reader. It works without internet.</p></div>
+<div class="sheet"><h3>Is this the same as Arebica?</h3><p>No. Arebica is Bosnian, a Slavic language. This is a Turkic language close to Ottoman Turkish. They share letters, so this model started from a copy of the Arebica one.</p></div>
+<div class="sheet"><h3>Does it translate?</h3><p>No. It types the same Arabic letters it sees. Latin letters would be a later step, and translation another.</p></div>
+<div class="sheet"><h3>Can I trust the numbers?</h3><p>Treat them as early. An AI typed the test answers from the pictures, before any model read them. No expert has checked them yet, and that check comes next.</p></div>
+<div class="sheet"><h3>Is it the first?</h3><p>No. Other tools for Ottoman Turkish can already read part of this newspaper. This one is small, works offline and was trained for <i>Terciman</i>.</p></div>
+<div class="sheet"><h3>Are the pages here?</h3><p>No. Neither the scans nor the full typed text are on this site. The pages are in <a href="https://openaccess.ircica.org/collections/f5639b96-4ac7-4604-8114-3b6a832ca30c">IRCICA’s open archive in Istanbul</a>.</p></div></div>
+
+<h2>What comes next</h2>
+<p>An expert checks the test answers. Then the model learns the older type, from before 1913. The aim is to help people search and read pages that few can still read.</p>
+<p><a href="index.html">Try the reader</a></p>
+<p><strong>Made by Fahim Karim</strong>, with assistance from Claude AI on the code and the typed text.</p>
+</main>
+<script>
+@@SCENE@@
+{
+const $=i=>document.getElementById(i);hero($('sky'));
+@@FILM@@
+@@CHARTS@@
+}
+</script></body></html>

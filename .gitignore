@@ -1,0 +1,8 @@
+private/
+*.jpeg
+*.png
+*.jpg
+!web/sample.jpg
+*.checkpoint
+*.lstm
+node_modules/
