@@ -39,6 +39,17 @@ npm install tesseract.js@7.0.0 tesseract.js-core@7.0.0 @fontsource/amiri @fontso
 python3 web/build.py node_modules web/curve.json
 ```
 
+## License and credit
+
+- **Code:** MIT. Keep the copyright notice in every copy.
+- **Model** (`model/terciman.traineddata`): [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Free for non-commercial use, with credit. Details are in [`model/LICENSE.md`](model/LICENSE.md).
+- **Commercial use of the model or of the reader page:** needs a separate license from Fahim Karim. Please [ask first](https://github.com/FahimF1/terciman_reader/issues).
+- **Other people's work** keeps its own license. See [`THIRD_PARTY.md`](THIRD_PARTY.md).
+
+If you publish something you read with this tool, please credit it:
+
+> Read with the Terciman reader by Fahim Karim, github.com/FahimF1/terciman_reader
+
 ## Source
 
 The pages come from the open archive of IRCICA, Istanbul: https://openaccess.ircica.org/collections/f5639b96-4ac7-4604-8114-3b6a832ca30c. No scans are kept in this repository, and no typed text from them apart from a few example lines. This is an independent research project, with thanks to IRCICA.

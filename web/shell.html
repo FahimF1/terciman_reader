@@ -1,4 +1,40 @@
 <!DOCTYPE html>
+<!--
+Terciman reader
+Copyright (c) 2026 Fahim Karim
+https://github.com/FahimF1/terciman_reader
+
+Please keep this notice in every copy of this page.
+
+MODEL (model/terciman.traineddata, also stored inside this page): Creative Commons Attribution-NonCommercial 4.0, https://creativecommons.org/licenses/by-nc/4.0/
+Anyone who shares it, changed or not, must credit "Terciman reader by Fahim Karim, github.com/FahimF1/terciman_reader". Commercial use needs a separate license from Fahim Karim.
+
+OTHER PEOPLE'S WORK in this page keeps its own license: tesseract.js and its core (Apache License 2.0), and the fonts Amiri and Alegreya (SIL Open Font License 1.1).
+
+CODE by Fahim Karim:
+
+MIT License
+
+Copyright (c) 2026 Fahim Karim
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
 <html lang="en"><head><meta charset="utf-8"><title>Terciman reader</title>
 <meta name="claude:search" content="Terciman reader: a tool that turns a photo of the old Crimean Tatar newspaper Terciman, printed in Arabic letters, into text you can search and copy. Navy and gold, with a night town at the top. An OCR page that works without internet.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -26,6 +62,7 @@ label{font-weight:800;display:block;margin-bottom:6px}
 <p>This is an early test. On 86 lines from an issue it never trained on, this page got 92 of every 100 words fully right. No expert has checked those test answers yet. It reads the plain news columns of 1913 best. Older type, adverts, price lists and Russian text are weak or not covered.</p>
 <p>It types the same Arabic letters it sees. It does not change them to Latin letters, and it does not translate. <a href="explainer.html">See how it works</a>.</p>
 <p class="note">Made by Fahim Karim. The newspaper was digitized by <a href="https://openaccess.ircica.org/collections/f5639b96-4ac7-4604-8114-3b6a832ca30c">IRCICA, Istanbul</a>. This is an independent research project.</p>
+<p class="note">© 2026 Fahim Karim. If you use a reading, please credit: “Read with the Terciman reader by Fahim Karim, github.com/FahimF1/terciman_reader”. The model is free for non-commercial use with credit, under <a href="https://creativecommons.org/licenses/by-nc/4.0/" style="color:inherit">CC BY-NC 4.0</a>. Companies: commercial use needs a separate license, so please <a href="https://github.com/FahimF1/terciman_reader/issues" style="color:inherit">ask first</a>.</p>
 </main>
 <script type="text/plain" id="model">@@MODEL@@</script>
 <script type="text/plain" id="wk">@@WORKER@@</script>
